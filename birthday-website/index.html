@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday @soulatte</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #fff0f5; color: #ff69b4; font-family: 'Dancing Script', cursive; overflow: auto; }
+    .page { min-height: 100vh; width: 100vw; position: absolute; top: 0; left: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 1s ease; }
+    .page.active { opacity: 1; pointer-events: auto; }
+    h1 { font-size: 2.2rem; margin-bottom: 1rem; }
+    h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+    .highlight { color: #ff1493; font-weight: bold; }
+    .button { background-color: #ff69b4; color: #fff; border: none; border-radius: 25px; padding: 15px 30px; font-size: 1.2rem; cursor: pointer; margin-top: 30px; transition: background 0.3s; }
+    .button:hover { background-color: #ff1493; }
+    img { max-width: 70vw; max-height: 50vh; margin-bottom: 20px; }
+    .letter { white-space: pre-line; font-size: 1.1rem; max-width: 600px; text-align: left; border-left: 3px solid #ff69b4; padding-left: 15px; min-height: 200px; font-family: 'Dancing Script', cursive; }
+    .falling { position: fixed; top: -30px; font-size: 24px; animation: fall linear infinite; pointer-events: none; z-index: 9999; }
+    .pink-heart { color: #ff69b4; }
+    .yellow-star { color: #facc15; }
+    .music-control { position: fixed; bottom: 20px; right: 20px; font-size: 30px; cursor: pointer; z-index: 9999; }
+    @keyframes fall { to { transform: translateY(120vh) rotate(360deg); opacity: 0; } }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.5rem; }
+      .button { padding: 10px 20px; font-size: 1rem; }
+      .letter { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <img src="images/1.gif.gif" alt="Cute Icon" />
+    <h1>Happy Birthday, <span class="highlight">MY HAN!!</span></h1>
+    <p>your next surprise is just a click away ✨</p>
+    <button class="button" onclick="startMusicAndGo(2)">tap ‹𝟹</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <img src="images/write.gif.gif" alt="Envelope" />
+    <p>knock knock .. open me up! ( ∩´͈ ᐜ `͈∩)</p>
+    <button class="button" onclick="goToPage(3)">open it ‹𝟹</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <h2>HAII BABYY <𝟑 .ᐟ </h2>
+    <div class="letter" id="letterText"></div>
+  </div>
+
+  <!-- MUSIC -->
+  <audio id="bg-music" src="music/birthday-music.mp3.mp3" loop muted></audio>
+  <div class="music-control" id="musicControl">🔇</div>
+
+  <!-- CONFETTI -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <script>
+    const fullLetter = `To my dearest, Hanna
+
+Today is such a special day because it’s your day. I pray that you always have good health, a long and meaningful life, and lasting peace in your heart. I hope you create countless beautiful memories with the most amazing people around you.
+
+Remember that I’ll always be here for you through every ups and downs. I’ll support you in everything you do, no matter how small or big it may be.
+
+I wish that all the good days in your life feel as long and epic as the distance from Earth to the outer edge of the Milky Way, and that your bad days feel as short as the shortest thing in the world.
+
+I hope you continue discovering new worlds, new places, new hobbies, and new hopes, ones that will become a part of your life and keep bringing you happiness forever.  I also hope your mind, and heart guide you toward the right decisions every single day.
+
+Thank you for always being there for me. I hope you know how lucky I feel to have you in my life, like no regrets talaga. I truly appreciate all the effort you put in for me. I feel safe and at peace with you by my side. I also hope your mind and heart guide you toward the right decisions every single day. Love youuu, bff!! good luck on your journey.`;
+
+    const bgMusic = document.getElementById("bg-music");
+    const musicControl = document.getElementById("musicControl");
+    let isMuted = true;
+
+    // Function to start music on first click and go to page
+    function startMusicAndGo(pageNum) {
+      bgMusic.muted = false;
+      bgMusic.play().catch(e => console.log("Music play blocked:", e));
+      musicControl.textContent = "🔊";
+      isMuted = false;
+      goToPage(pageNum);
+    }
+
+    function goToPage(pageNum) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(p => p.classList.remove('active'));
+      document.getElementById(`page${pageNum}`).classList.add('active');
+
+      if (pageNum === 3) {
+        confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+        typeText(fullLetter, document.getElementById('letterText'), 25);
+        startFallingSymbols();
+      }
+    }
+
+    function typeText(text, element, speed) {
+      element.innerHTML = '';
+      let i = 0;
+      function type() {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+      type();
+    }
+
+    function startFallingSymbols() {
+      setInterval(() => {
+        const el = document.createElement('div');
+        el.classList.add('falling');
+        const isHeart = Math.random() < 0.5;
+        el.innerText = isHeart ? '💕' : '⭐';
+        el.classList.add(isHeart ? 'pink-heart' : 'yellow-star');
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (3 + Math.random() * 2) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 6000);
+      }, 300);
+    }
+
+    // Music toggle
+    musicControl.addEventListener("click", function() {
+      if (isMuted) {
+        bgMusic.muted = false;
+        bgMusic.play().catch(e => console.log("Music play blocked:", e));
+        musicControl.textContent = "🔊";
+        isMuted = false;
+      } else {
+        bgMusic.muted = true;
+        musicControl.textContent = "🔇";
+        isMuted = true;
+      }
+    });
+  </script>
+</body>
+</html>
